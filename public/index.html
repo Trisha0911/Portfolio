@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Trisha Nilawar — Portfolio</title>
+    <meta
+      name="description"
+      content="Portfolio of Trisha Nilawar — Web Developer / Front-end enthusiast. Projects, skills, and contact."/>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap"
+      rel="stylesheet"/>
+
+    <style>
+      :root {
+        --bg: #0f1724;
+        --card: #0b1220;
+        --muted: #94a3b8;
+        --accent-1: #7c3aed; 
+        --accent-2: #06b6d4; 
+        --glass: rgba(255, 255, 255, 0.04);
+        --radius: 14px;
+        color-scheme: dark;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial;
+        color: #e6eef8;
+        background: linear-gradient(180deg, #071024 0%, #081426 60%);
+      }
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 28px;
+      }
+
+      header {
+        position: sticky;
+        top: 12px;
+        z-index: 40;
+      }
+      .nav {
+        backdrop-filter: blur(6px);
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.02),
+          rgba(255, 255, 255, 0.01)
+        );
+        border-radius: 999px;
+        padding: 8px 12px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .logo {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        color: #fff;
+      }
+      nav a {
+        color: var(--muted);
+        text-decoration: none;
+        padding: 8px;
+        border-radius: 8px;
+        font-weight: 600;
+      }
+      nav a:hover {
+        color: #fff;
+      }
+      .nav-right {
+        margin-left: auto;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .btn {
+        background: var(--glass);
+        padding: 8px 12px;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.03);
+        cursor: pointer;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 1fr 420px;
+        gap: 28px;
+        align-items: center;
+        padding: 36px 6px;
+      }
+      .intro h1 {
+        font-size: 36px;
+        margin: 0 0 8px;
+      }
+      .intro p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.65;
+      }
+      .cta {
+        margin-top: 18px;
+        display: flex;
+        gap: 12px;
+      }
+      .primary {
+        background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+        color: white;
+        padding: 10px 16px;
+        border-radius: 12px;
+        border: none;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .secondary {
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        padding: 10px 14px;
+        border-radius: 12px;
+        color: var(--muted);
+        cursor: pointer;
+      }
+      .profile-card {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.03),
+          rgba(255, 255, 255, 0.02)
+        );
+        padding: 18px;
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.03);
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .avatar {
+        width: 100%;
+        height: 300px;
+        border-radius: 12px;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.02),
+          rgba(255, 255, 255, 0.01)
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--muted);
+        font-weight: 700;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        margin-top: 18px;
+      }
+      .card {
+        background: var(--card);
+        padding: 16px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.03);
+      }
+      .skill-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .skill {
+        padding: 8px 10px;
+        border-radius: 999px;
+        background: linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.02),
+          rgba(255, 255, 255, 0.01)
+        );
+        font-weight: 600;
+        color: var(--muted);
+      }
+      .projects {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+      .project {
+        padding: 14px;
+        border-radius: 12px;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.02),
+          rgba(255, 255, 255, 0.01)
+        );
+        border: 1px solid rgba(255, 255, 255, 0.03);
+      }
+      .project h3 {
+        margin: 0 0 6px;
+      }
+      .project p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      footer {
+        margin-top: 28px;
+        padding: 22px;
+        border-radius: 12px;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.02),
+          rgba(255, 255, 255, 0.01)
+        );
+        text-align: center;
+      }
+      form {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      input,
+      textarea {
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        padding: 10px;
+        border-radius: 8px;
+        color: #e6eef8;
+      }
+      textarea {
+        grid-column: 1/3;
+        min-height: 120px;
+      }
+      .small {
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .small-foot {
+        font-size: 13px;
+        color: var(--muted);
+        margin-top: 10px;
+      }
+
+      @media (max-width: 980px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+        .projects {
+          grid-template-columns: 1fr;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .profile-card .avatar {
+          height: 220px;
+        }
+      }
+
+      @media (max-width: 520px) {
+        .nav {
+          padding: 8px;
+        }
+        .logo {
+          width: 40px;
+          height: 40px;
+        }
+        .intro h1 {
+          font-size: 26px;
+        }
+        .hero {
+          padding: 12px;
+        }
+      }
+
+      .fade-up {
+        opacity: 0;
+        transform: translateY(8px);
+        transition: all 520ms cubic-bezier(0.2, 0.9, 0.2, 1);
+      }
+      .fade-up.visible {
+        opacity: 1;
+        transform: none;
+      }
+      img{
+        height: 300px;
+        width: 335px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="nav">
+          <div class="brand">
+            <div class="logo">TN</div>
+            <div>
+              <div style="font-weight: 700">Trisha Nilawar</div>
+              <div class="small" style="font-size: 12px">
+                Full stack web Developer
+              </div>
+            </div>
+          </div>
+          <nav style="margin-left: 24px">
+            <a href="#projects">Projects</a>
+            <a href="#skills">Skills</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+          </nav>
+
+          <div class="nav-right">
+            <button class="btn" id="themeToggle" title="Toggle theme">
+              🌗
+            </button>
+            <a class="btn" href="#contact">Hire Me</a>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero" id="home">
+          <div class="intro">
+            <h1 class="fade-up">
+              Hi — I'm Trisha. I build delightful web experiences.
+            </h1>
+            <p class="fade-up" style="transition-delay: 80ms">
+              I design and develop responsive front-end applications using HTML,
+              CSS and JavaScript. I love clean UI, accessibility and
+              performance. Below are some of my projects and skills.
+            </p>
+
+            <div class="cta fade-up" style="transition-delay: 160ms">
+              <button class="primary" onclick="location.href='#projects'">
+                See Projects
+              </button>
+              <a class="secondary" href="Trisha_Nilawar_resume.pdf">Download Resume</a>
+            </div>
+
+            <div style="
+                margin-top: 18px;
+                display: flex;
+                gap: 8px;
+                align-items: center;
+              "
+            >
+              <div class="small" style="display: flex; gap: 10px">
+                <div><strong>Role:</strong> Web Developer</div>
+                <div><strong>Location:</strong> Pune, India</div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="profile-card fade-up" style="transition-delay: 200ms">
+            <div class="avatar">
+              <img src="photo.jpeg" alt="Profile Image">
+              
+            </div>
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+              "
+            >
+              <div>
+                <div style="font-weight: 700">Trisha Nilawar</div>
+                <div class="small">
+                  TY IT — Savitribai Phule Pune Univercity.
+                </div>
+              </div>
+              <div class="small">Roll: Web developer</div>
+            </div>
+
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px">
+              <div class="skill">HTML</div>
+              <div class="skill">CSS</div>
+              <div class="skill">JavaScript</div>
+              <div class="skill">Node.js</div>
+              <div class="skill">Express</div>
+              <div class="skill">MongoDB</div>
+              <div class="skill">Java</div>
+              <div class="skill">Python</div>
+              <div class="skill">MySQL</div>
+              <div class="skill">C</div>
+              <div class="skill">C++</div>
+            </div>
+          </aside>
+        </section>
+
+        <section class="grid" style="margin-top: 12px">
+          <div class="card" id="projects">
+            <h2>Highlighted Projects</h2>
+            <div class="projects" style="margin-top: 12px">
+              <article class="project">
+                <h3>Fotron — E-commerce App</h3>
+                <p>
+                  A full-stack fruits & veggies e-commerce app built with
+                  Node.js, Express, MongoDB and EJS. Features: auth, product
+                  management, cart and checkout.
+                </p>
+                <div style="margin-top: 10px; display: flex; gap: 8px">
+                  <button class="btn" onclick="openProject('fotron')">
+                    View
+                  </button>
+                  <a class="btn" href="#contact">Live</a>
+                </div>
+              </article>
+
+              <article class="project">
+                <h3>Portfolio Website</h3>
+                <p>
+                  This portfolio (single-file) demonstrating responsive design,
+                  smooth interactions and accessibility-first layout.
+                </p>
+                <div style="margin-top: 10px; display: flex; gap: 8px">
+                  <button class="btn" onclick="openProject('this')">
+                    View
+                  </button>
+                  <a class="btn" href="#contact">Source</a>
+                </div>
+              </article>
+
+              <article class="project">
+                <h3>Micro E-commerce — Fruits</h3>
+                <p>
+                  Micro-project created using HTML, CSS, Bootstrap and JS.
+                  Lightweight and mobile-friendly product listing.
+                </p>
+                <div style="margin-top: 10px; display: flex; gap: 8px">
+                  <button class="btn" onclick="openProject('micro')">
+                    View
+                  </button>
+                  <a class="btn" href="https://github.com/Trisha0911/Website">Source</a>
+                </div>
+              </article>
+
+              <article class="project">
+                <h3>DBMS Case Study</h3>
+                <p>
+                  Design and queries for a multilingual e-commerce database with
+                  normalization, ER diagram and Codd's rules coverage.
+                </p>
+                <div style="margin-top: 10px; display: flex; gap: 8px">
+                  <button class="btn" onclick="openProject('dbms')">
+                    Read
+                  </button>
+                  <a class="btn" href="#contact">Download</a>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="card" id="skills">
+            <h2>Skills & Tools</h2>
+            <div style="margin-top: 10px">
+              <div class="skill-list">
+                <div class="skill">HTML5</div>
+                <div class="skill">CSS3</div>
+                <div class="skill">JavaScript (ES6+)</div>
+                <div class="skill">Bootstrap</div>
+                <div class="skill">Node.js</div>
+                <div class="skill">Express</div>
+                <div class="skill">MongoDB</div>
+                <div class="skill">Git & GitHub</div>
+                <div class="skill">Responsive Design</div>
+                <div class="skill">Accessibility</div>
+                <div class="skill">Java</div>
+                <div class="skill">Python</div>
+              </div>
+
+              <div style="margin-top: 16px">
+                <h3>Education</h3>
+                <p class="small">
+                  TY IT — G H Raisoni College of Engineering and management, Pune
+                </p>
+                <h3 style="margin-top: 12px">Interests</h3>
+                <p class="small">
+                  Full stack web development, UI design, algorithms and machine
+                  learning foundations, AIML, DSA.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" id="about" style="margin-top: 18px">
+          <h2>About Me</h2>
+          <p class="small" style="margin-top: 10px">
+            I'm Trisha — a motivated third-year Information Technology student
+            and aspiring full-stack developer. I enjoy building projects that
+            combine clean UI with solid engineering. I'm currently learning
+            advanced Java, competitive DSA and exploring machine learning
+            basics. I prefer working with teammates
+            and shipping polished projects. Outside coding I like sketching and
+            watercolour art.
+          </p>
+        </section>
+
+        <section class="card" id="contact" style="margin-top: 18px">
+          <h2>Contact</h2>
+          <p class="small">
+            Want to work together or offer an internship? Send a message.
+          </p>
+
+          <form onsubmit="handleSubmit(event)">
+            <input type="text" id="name" placeholder="Your name" required />
+            <input type="email" id="email" placeholder="Your email" required />
+            <textarea
+              id="message"
+              placeholder="Tell me about the project..."
+              required
+            ></textarea>
+            <button type="submit" class="primary">Send Message</button>
+          </form>
+
+          <div class="small-foot">
+            Or email me at <strong>trisha_email@example.com</strong>
+          </div>
+        </section>
+
+        <footer>
+          <div class="small">
+            Made with &copy; — Trisha Nilawar • <span id="year"></span>
+          </div>
+        </footer>
+      </main>
+    </div>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      const themeToggle = document.getElementById("themeToggle");
+      themeToggle.addEventListener("click", () => {
+        if (document.documentElement.style.getPropertyValue("--bg")) {
+          document.documentElement.style.removeProperty("--bg");
+          document.documentElement.style.removeProperty("--card");
+        } else {
+          document.documentElement.style.setProperty("--bg", "#ffffff");
+          document.documentElement.style.setProperty("--card", "#f7fafc");
+        }
+        alert("Theme toggle.");
+      });
+
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) e.target.classList.add("visible");
+          });
+        },
+        { threshold: 0.08 }
+      );
+      document.querySelectorAll(".fade-up").forEach((n) => io.observe(n));
+
+      function openProject(id) {
+        alert(
+          "Open project: " +
+            id +
+            " — Not added."
+        );
+      }
+
+      function handleSubmit(e) {
+        e.preventDefault();
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const message = document.getElementById("message").value.trim();
+        if (!name || !email || !message) return alert("Please fill all fields");
+
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))
+          return alert("Enter a valid email");
+
+        alert(
+          "Thanks " +
+            name +
+            "! Message captured."
+        );
+        e.target.reset();
+      }
+
+      document.querySelectorAll('a[href^="#"]').forEach((a) => {
+        a.addEventListener("click", (ev) => {
+          ev.preventDefault();
+          const id = a.getAttribute("href");
+          if (id === "#") return;
+          document
+            .querySelector(id)
+            .scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+    </script>
+  </body>
+</html>
